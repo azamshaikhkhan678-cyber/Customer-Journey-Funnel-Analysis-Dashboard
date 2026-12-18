@@ -1,0 +1,42 @@
+-- Create these measures after loading the Funnel Data table.
+Total Users =
+SUM('Funnel Data'[Users])
+
+Total Revenue =
+SUM('Funnel Data'[Revenue_INR])
+
+Website Visits =
+CALCULATE(
+    SUM('Funnel Data'[Users]),
+    'Funnel Data'[Stage] = "Website Visit"
+)
+
+Signups =
+CALCULATE(
+    SUM('Funnel Data'[Users]),
+    'Funnel Data'[Stage] = "Signup"
+)
+
+Purchases =
+CALCULATE(
+    SUM('Funnel Data'[Users]),
+    'Funnel Data'[Stage] = "Purchase"
+)
+
+Visit to Signup Conversion % =
+DIVIDE([Signups], [Website Visits], 0)
+
+Signup to Purchase Conversion % =
+DIVIDE([Purchases], [Signups], 0)
+
+Overall Purchase Conversion % =
+DIVIDE([Purchases], [Website Visits], 0)
+
+Visit to Signup Drop-off % =
+1 - [Visit to Signup Conversion %]
+
+Signup to Purchase Drop-off % =
+1 - [Signup to Purchase Conversion %]
+
+Revenue per Purchase =
+DIVIDE([Total Revenue], [Purchases], 0)

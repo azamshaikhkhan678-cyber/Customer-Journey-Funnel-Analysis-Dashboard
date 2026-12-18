@@ -1,0 +1,4 @@
+Stage_Order,Stage,Users,Revenue_INR,Previous_Stage_Users,Stage_Conversion_Rate,Stage_Dropoff_Rate
+1,Website Visit,10000,0,,,
+2,Signup,3000,0,10000.0,0.3,0.7
+3,Purchase,600,300000,3000.0,0.2,0.8
